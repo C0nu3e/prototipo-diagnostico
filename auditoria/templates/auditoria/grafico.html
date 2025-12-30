@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte: {{ diagnostico.empresa.nombre }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .card-custom { border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .header-report { background: #2c3e50; color: white; padding: 20px; border-radius: 0 0 15px 15px; }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container py-4">
+        <div class="header-report mb-4 text-center">
+            <h1>Reporte de Autodiagnóstico Energético</h1>
+            <p class="lead">{{ diagnostico.empresa.nombre }} | Tarifa: <span class="badge bg-warning text-dark">{{ diagnostico.tarifa }}</span></p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card card-custom p-3 text-center">
+                    <h5>Distribución de Consumo</h5>
+                    <img src="data:image/png;base64,{{ pie_data }}" class="img-fluid">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card card-custom p-3 text-center">
+                    <h5>Potencial de Ahorro Mensual</h5>
+                    <img src="data:image/png;base64,{{ bar_data }}" class="img-fluid">
+                    <h3 class="text-success mt-2">Ahorro: {{ ahorro_estimado|stringformat:".2f" }} kWh/mes</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <button onclick="window.print()" class="btn btn-primary btn-lg">Descargar como PDF / Imprimir</button>
+        </div>
+    </div>
+</body>
+</html>
